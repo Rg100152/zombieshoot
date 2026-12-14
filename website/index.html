@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Zombieshoot — Terminal Dungeon Shooter</title>
+  <meta name="description" content="Zombieshoot is a top-down ASCII dungeon shooter for the terminal, built with Python and curses. Full guide, commands, controls, and cheat sheet." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700&family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <a class="brand" href="#top">🧟 <span>ZOMBIESHOOT</span></a>
+      <nav class="nav" id="nav">
+        <a href="#about">About</a>
+        <a href="#install">Install</a>
+        <a href="#commands">Commands</a>
+        <a href="#controls">Controls</a>
+        <a href="#screenshots">Screenshots</a>
+        <a href="#cheat">Cheat Sheet</a>
+        <a href="#trouble">Troubleshoot</a>
+      </nav>
+      <button class="menu-btn" id="menuBtn" aria-label="Toggle menu">☰</button>
+      <a class="gh-btn" href="https://github.com/Rg100152/zombieshoot" target="_blank" rel="noopener">GitHub</a>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="hero">
+      <div class="container hero-inner">
+        <div class="hero-text">
+          <p class="eyebrow">Terminal Dungeon Shooter</p>
+          <h1 class="logo">ZOMBIESHOOT</h1>
+          <p class="tagline">A top-down ASCII dungeon shooter for the terminal, built with Python and curses. Zero external dependencies. Survive the waves. Clear the levels. Beat your high score.</p>
+          <div class="hero-actions">
+            <a class="btn primary" href="#install">Get Started</a>
+            <a class="btn secondary" href="https://github.com/Rg100152/zombieshoot" target="_blank" rel="noopener">View Repo</a>
+          </div>
+          <div class="badges">
+            <span class="badge">Python 3.10+</span>
+            <span class="badge">curses built-in</span>
+            <span class="badge">Zero deps</span>
+            <span class="badge">UTF-8</span>
+          </div>
+        </div>
+        <div class="hero-term">
+          <div class="term">
+            <div class="term-bar"><span class="dot r"></span><span class="dot y"></span><span class="dot g"></span><span class="term-title">zombieshoot — bash</span></div>
+            <pre class="term-body" id="heroAnim"></pre>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="about" class="section">
+      <div class="container">
+        <h2>About</h2>
+        <p>Zombieshoot is a terminal game. You play a ninja. You move with WASD or arrow keys. You shoot zombies with Space. You reload with R. You pick up health and ammo with E. You reach the green exit X to clear the level. HP at zero means Game Over.</p>
+        <div class="feature-grid">
+          <div class="card"><h3>🧟 Waves</h3><p>Survive waves of zombies that get faster and more numerous each level.</p></div>
+          <div class="card"><h3>🗺️ Procedural Maps</h3><p>Levels generate from a seed. Use <code>--seed</code> for the same run every time.</p></div>
+          <div class="card"><h3>🎨 Themes</h3><p>steel, toxic, ember, mono. Switch with <code>--theme</code>.</p></div>
+          <div class="card"><h3>🐛 Debug</h3><p><code>--debug</code> shows FPS, entity count, and hitbox overlay.</p></div>
+          <div class="card"><h3>💾 High Score</h3><p>Saved to <code>saves/highscore.json</code> between runs.</p></div>
+          <div class="card"><h3>📦 Scaffold</h3><p><code>zombieshoot init</code> creates a new project folder.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="install" class="section alt">
+      <div class="container">
+        <h2>Install &amp; Run</h2>
+        <ol class="steps">
+          <li><strong>Check Python</strong>
+            <div class="codeblock"><code>python3 --version</code><button class="copy" data-copy="python3 --version">Copy</button></div>
+            <p>Python 3.10 or newer. curses is built in. Nothing to install.</p>
+          </li>
+          <li><strong>Clone the repo</strong>
+            <div class="codeblock"><code>git clone https://github.com/Rg100152/zombieshoot.git
+cd zombieshoot</code><button class="copy" data-copy="git clone https://github.com/Rg100152/zombieshoot.git">Copy</button></div>
+          </li>
+          <li><strong>Run the game</strong>
+            <div class="codeblock"><code>python3 main.py
+# or
+python3 -m zombieshoot.cli run --fps 30</code><button class="copy" data-copy="python3 main.py">Copy</button></div>
+          </li>
+          <li><strong>Play</strong>
+            <p>Title screen shows. Press <kbd>Enter</kbd>. Move with WASD. Shoot with <kbd>Space</kbd>.</p>
+          </li>
+        </ol>
+        <p class="note">Minimum terminal size: 40 columns x 12 rows. 80x24 recommended. Set <code>export LANG=en_US.UTF-8</code> if characters look wrong.</p>
+      </div>
+    </section>
+
+    <section id="commands" class="section">
+      <div class="container">
+        <h2>CLI Commands</h2>
+        <p>Run <code>zombieshoot &lt;command&gt;</code>. Global flags for <code>run</code>: <code>--fps</code>, <code>--seed</code>, <code>--theme</code>, <code>--no-color</code>, <code>--map</code>, <code>--debug</code>.</p>
+        <table class="cmd-table">
+          <thead><tr><th>Command</th><th>What it does</th></tr></thead>
+          <tbody>
+            <tr><td><code>init [dir]</code></td><td>Scaffold a new game project (default: ./zombieshoot-game)</td></tr>
+            <tr><td><code>run</code></td><td>Launch the game</td></tr>
+            <tr><td><code>gen &lt;asset&gt;</code></td><td>Generate a sprite or map asset file</td></tr>
+            <tr><td><code>list</code></td><td>List built-in assets</td></tr>
+            <tr><td><code>edit &lt;file&gt;</code></td><td>Open asset in $EDITOR</td></tr>
+            <tr><td><code>doctor</code></td><td>Check terminal capabilities</td></tr>
+            <tr><td><code>version</code></td><td>Print version</td></tr>
+            <tr><td><code>help</code></td><td>Show usage</td></tr>
+          </tbody>
+        </table>
+        <h3>Run flags</h3>
+        <table class="cmd-table">
+          <thead><tr><th>Flag</th><th>Meaning</th><th>Default</th></tr></thead>
+          <tbody>
+            <tr><td><code>--fps N</code></td><td>Target frame rate</td><td>30</td></tr>
+            <tr><td><code>--seed N</code></td><td>Deterministic RNG seed</td><td>random</td></tr>
+            <tr><td><code>--theme NAME</code></td><td>steel, toxic, ember, mono</td><td>steel</td></tr>
+            <tr><td><code>--no-color</code></td><td>Force monochrome</td><td>off</td></tr>
+            <tr><td><code>--map FILE</code></td><td>Map file to load</td><td>none</td></tr>
+            <tr><td><code>--debug</code></td><td>FPS, entity count, hitbox overlay</td><td>off</td></tr>
+          </tbody>
+        </table>
+        <div class="codeblock"><code>python3 main.py --theme toxic --debug
+zombieshoot run --fps 24 --seed 42 --no-color</code><button class="copy" data-copy="python3 main.py --theme toxic --debug">Copy</button></div>
+      </div>
+    </section>
+
+    <section id="controls" class="section alt">
+      <div class="container">
+        <h2>Controls</h2>
+        <table class="cmd-table">
+          <thead><tr><th>Key</th><th>Action</th></tr></thead>
+          <tbody>
+            <tr><td><kbd>W</kbd> / <kbd>↑</kbd></td><td>Move up</td></tr>
+            <tr><td><kbd>S</kbd> / <kbd>↓</kbd></td><td>Move down</td></tr>
+            <tr><td><kbd>A</kbd> / <kbd>←</kbd></td><td>Move left</td></tr>
+            <tr><td><kbd>D</kbd> / <kbd>→</kbd></td><td>Move right</td></tr>
+            <tr><td><kbd>Space</kbd></td><td>Shoot (facing direction)</td></tr>
+            <tr><td><kbd>R</kbd></td><td>Reload (fill ammo)</td></tr>
+            <tr><td><kbd>E</kbd></td><td>Pick up / open door</td></tr>
+            <tr><td><kbd>P</kbd></td><td>Pause / unpause</td></tr>
+            <tr><td><kbd>Q</kbd> / <kbd>Esc</kbd></td><td>Quit</td></tr>
+            <tr><td><kbd>Enter</kbd></td><td>Start from title / next level</td></tr>
+            <tr><td><kbd>Ctrl+C</kbd></td><td>Emergency quit (terminal stays safe)</td></tr>
+          </tbody>
+        </table>
+        <h3>How to play</h3>
+        <ol class="steps compact">
+          <li>Title screen shows. Press <kbd>Enter</kbd> or <kbd>Space</kbd> to start.</li>
+          <li>Move the ninja with WASD. Walls block you; you slide along them.</li>
+          <li>Press <kbd>Space</kbd> to shoot. Each shot uses 1 ammo. Zombie dies in about 3 hits. +10 score per kill.</li>
+          <li>Press <kbd>R</kbd> to reload. Pick up <span class="sym heart">♥</span> health (+5 HP) and <span class="sym ammo">▮</span> ammo (+5) with <kbd>E</kbd>. Pickups drop ~25% on kill.</li>
+          <li>Kill all zombies, then reach <span class="sym exit">X</span> (green exit). Level clear. +100 score.</li>
+          <li>HP at 0: Game Over. <kbd>R</kbd> retry, <kbd>Q</kbd> quit.</li>
+          <li>Press <kbd>P</kbd> to pause.</li>
+        </ol>
+      </div>
+    </section>
+
+    <section id="screenshots" class="section">
+      <div class="container">
+        <h2>Screenshots</h2>
+        <p>Terminal mockups of the game screens.</p>
+        <div class="shot-grid">
+          <figure class="shot">
+            <div class="term small">
+              <div class="term-bar"><span class="dot r"></span><span class="dot y"></span><span class="dot g"></span><span class="term-title">title</span></div>
+              <pre class="term-body">
+
+
+
+
+        Z O M B I E S H O O T
+
+        Terminal Dungeon Shooter
+
+        Press ENTER to start
+
+        Seed: 12345   Theme: steel</pre>
+            </div>
+            <figcaption>Title screen</figcaption>
+          </figure>
+          <figure class="shot">
+            <div class="term small">
+              <div class="term-bar"><span class="dot r"></span><span class="dot y"></span><span class="dot g"></span><span class="term-title">gameplay</span></div>
+              <pre class="term-body">HP 100/100  Ammo 8/10  Score 120  Lvl 3
+##########
+#........#
+#..####..#
+#..#z.#..#   ▲
+#..#X.#..#   *
+#..####..#
+#........#
+##########</pre>
+            </div>
+            <figcaption>Gameplay: ninja, zombie, bullet, exit</figcaption>
+          </figure>
+          <figure class="shot">
+            <div class="term small">
+              <div class="term-bar"><span class="dot r"></span><span class="dot y"></span><span class="dot g"></span><span class="term-title">game over</span></div>
+              <pre class="term-body">
+
+
+
+
+           G A M E   O V E R
+
+           Score: 340
+           High:  520
+
+           R = retry    Q = quit</pre>
+            </div>
+            <figcaption>Game Over screen</figcaption>
+          </figure>
+          <figure class="shot">
+            <div class="term small">
+              <div class="term-bar"><span class="dot r"></span><span class="dot y"></span><span class="dot g"></span><span class="term-title">paused</span></div>
+              <pre class="term-body">
+
+
+
+
+              P A U S E D
+
+          Press P to resume
+          Press Q to quit</pre>
+            </div>
+            <figcaption>Pause screen</figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <section id="cheat" class="section alt">
+      <div class="container">
+        <h2>Cheat Sheet</h2>
+        <div class="cheatbox">
+<pre>┌─────────────────────────────────────────────────────────┐
+│  ZOMBIESHOOT — CONTROLS                                 │
+├─────────────────────────────────────────────────────────┤
+│  W / ↑        up                                        │
+│  S / ↓        down                                      │
+│  A / ←        left                                      │
+│  D / →        right                                     │
+│  SPACE        shoot                                     │
+│  R            reload                                    │
+│  E            pickup                                    │
+│  P            pause                                     │
+│  Q / ESC      quit                                      │
+│  ENTER        title start / next level                   │
+├─────────────────────────────────────────────────────────┤
+│  SYMBOLS                                                │
+│  ▲  player (ninja)                                      │
+│  z  zombie        Z  zombie (hit)                       │
+│  *  bullet                                              │
+│  █  wall (lit)    ▓  wall (dark)                        │
+│  ·  floor         ≈  water                              │
+│  +  door          X  exit                               │
+│  ♥  health        ▮  ammo                               │
+└─────────────────────────────────────────────────────────┘</pre>
+        </div>
+        <h3>Pro tips</h3>
+        <ul>
+          <li>Use <code>--seed 42</code> to repeat the same map for practice.</li>
+          <li>Use <code>--no-color</code> on terminals without color support.</li>
+          <li>Use <code>--debug</code> to see FPS and hitboxes while learning.</li>
+          <li>Water (<code>≈</code>) slows you. Avoid it in fights.</li>
+          <li>Pickups drop ~25% on kill. Clear rooms for loot.</li>
+        </ul>
+      </div>
+    </section>
+
+    <section id="trouble" class="section">
+      <div class="container">
+        <h2>Troubleshooting</h2>
+        <table class="cmd-table">
+          <thead><tr><th>Problem</th><th>Fix</th></tr></thead>
+          <tbody>
+            <tr><td>curses not found</td><td><code>sudo apt install python3-curses</code></td></tr>
+            <tr><td>No colors</td><td>Use GNOME Terminal, Kitty, Alacritty, or Windows Terminal</td></tr>
+            <tr><td>Screen flicker</td><td>Lower FPS: <code>--fps 24</code></td></tr>
+            <tr><td>Wrong characters</td><td><code>export LANG=en_US.UTF-8</code></td></tr>
+            <tr><td>Terminal too small</td><td>Maximize (min 40x12, 80x24 recommended)</td></tr>
+            <tr><td>Arrow keys fail</td><td>Use WASD</td></tr>
+            <tr><td>Game slow</td><td><code>--fps 20</code></td></tr>
+          </tbody>
+        </table>
+        <h3>Customize</h3>
+        <table class="cmd-table">
+          <thead><tr><th>Change</th><th>Where</th></tr></thead>
+          <tbody>
+            <tr><td>Map</td><td><code>DEFAULT_MAP</code> list</td></tr>
+            <tr><td>Player speed</td><td><code>speed=4.0</code> in <code>_init_level</code></td></tr>
+            <tr><td>Zombie speed</td><td><code>speed=2.5</code> in <code>_init_level</code></td></tr>
+            <tr><td>Zombie HP</td><td><code>hp=3</code> in <code>_init_level</code></td></tr>
+            <tr><td>Ammo count</td><td><code>max_ammo = 10</code> in <code>__init__</code></td></tr>
+            <tr><td>Colors</td><td><code>C_*</code> constants</td></tr>
+            <tr><td>FPS</td><td><code>FPS = 30</code></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="section alt">
+      <div class="container">
+        <h2>Repository</h2>
+        <p>Source code, assets, and the operating guide live on GitHub.</p>
+        <a class="btn primary" href="https://github.com/Rg100152/zombieshoot" target="_blank" rel="noopener">Open zombieshoot on GitHub</a>
+        <p class="note">Run with <code>python3 main.py</code> or <code>python3 -m zombieshoot.cli run</code>.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      <p>Zombieshoot — Terminal Dungeon Shooter. Built with Python + curses. Zero external dependencies.</p>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
