@@ -1,0 +1,6 @@
+# name: bullet
+# frames: 1
+# anchor: center
+# speed: 20.0
+=== FRAME 0 ===
+ -

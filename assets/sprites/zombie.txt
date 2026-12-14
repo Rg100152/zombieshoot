@@ -1,0 +1,12 @@
+# name: zombie
+# frames: 2
+# anchor: center
+# speed: 2.5
+=== FRAME 0 ===
+  zZ 
+ /||\
+ /  \
+=== FRAME 1 ===
+   zZ 
+  \||/
+  /  \

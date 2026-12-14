@@ -1,0 +1,16 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+build/
+dist/
+.venv/
+venv/
+
+# Saves / local data
+saves/*.json
+!saves/.gitkeep
+
+# OS
+.DS_Store
+Thumbs.db

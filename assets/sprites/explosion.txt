@@ -1,0 +1,14 @@
+# name: explosion
+# frames: 3
+# anchor: center
+# speed: 1.0
+=== FRAME 0 ===
+ \|/
+-*- 
+ /|\
+=== FRAME 1 ===
+  * 
+ * *
+  * 
+=== FRAME 2 ===
+  .

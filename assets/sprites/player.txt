@@ -1,0 +1,12 @@
+# name: player
+# frames: 2
+# anchor: center
+# speed: 4.0
+=== FRAME 0 ===
+  (•_•)
+  /|▄|\
+  / \  
+=== FRAME 1 ===
+  (•_•)
+  /|▄|\
+  / \  
